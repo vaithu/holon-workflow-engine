@@ -1,0 +1,77 @@
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Intellij
+.idea/
+*.iml
+*.iws
+*.png
+*.err
+*.html
+.vscode
+.copilot
+.claude
+bin/
+
+
+# Mac
+.DS_Store
+
+# Maven
+log/
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Scratch / CI artefacts
+*.log
+*.exit
+*.ok
+*-report.txt
+dep-list-*.txt
+*-versions.txt
+*.txt
+copilot-*
+*.ps1
+
+# Build output text files (captured stdout/stderr)
+core-err.txt
+core-out.txt
+core-test-output.txt
+demo-compile-result.txt
+demo-out.txt
+
+# AI assistant workspace
+.junie/
+
+# Stray build output: javac emitted .class files into a CSS resource path
+/META-INF/resources/
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Avoid ignoring Maven wrapper jar file (.jar files are usually ignored)
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Vaadin
+node_modules/
+frontend/
+package.json
+webpack.config.js
+webpack.generated.js
+package-lock.json
+
+
+**/src/main/frontend/
+**/src/main/bundles/
+
+

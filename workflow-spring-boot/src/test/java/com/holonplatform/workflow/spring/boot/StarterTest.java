@@ -72,7 +72,9 @@ class StarterTest {
     @com.holonplatform.workflow.annotation.RequiresApproval(
             stages = {
                     @com.holonplatform.workflow.annotation.RequiresApproval.Stage(
-                            amountThreshold = 10000, approverRole = "manager",
+                            rules = @com.holonplatform.workflow.annotation.RequiresApproval.Rule(
+                                    type = "role",
+                                    params = {"documentType=order", "approverRole=manager"}),
                             timeoutDays = 7, escalationRole = "director"),
                     @com.holonplatform.workflow.annotation.RequiresApproval.Stage(
                             approverRole = "director")

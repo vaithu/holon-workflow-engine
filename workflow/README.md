@@ -157,6 +157,20 @@ The starter finds the entity and registers a
 `WorkflowRepository<Order>` and a `DefaultWorkflowEngine<Order>` for
 you; inject either by its generic type.
 
+The starter annotation also supports explicit built-in and custom rules:
+
+```java
+@RequiresApproval(stages = @RequiresApproval.Stage(rules = {
+    @RequiresApproval.Rule(type = "department",
+        params = {"requesterDepartment=sales", "approverDepartment=finance"})
+}))
+```
+
+Supported built-in types are `amount`, `role`, `department`, `hierarchy`, and
+`any`. Parameters use `key=value` notation, and application
+rules can use any type registered with `RuleFactory`. The original
+`amountThreshold`/`approverRole` shorthand remains supported.
+
 ## Authorization
 
 Every mutating operation calls `AuthorizationPolicy.authorize(...)`

@@ -177,6 +177,20 @@ A stage with `amountThreshold = -1` (the default) generates an
 an `AmountBasedRule`. Per-stage escalation overrides per-rule
 escalation.
 
+For scenarios other than the legacy amount/role shorthand, declare explicit
+rules. This supports the built-in `amount`, `role`, `department`, `hierarchy`,
+and `any` types, plus custom types registered with `RuleFactory`:
+
+```java
+@RequiresApproval(stages = @RequiresApproval.Stage(rules = {
+    @RequiresApproval.Rule(type = "department",
+        params = {"requesterDepartment=sales", "approverDepartment=finance"})
+}))
+```
+
+Rule parameters use `key=value` notation. Explicit `rules` take precedence
+over the legacy `amountThreshold` and `approverRole` attributes.
+
 Stage names are auto-generated (`stage-1`, `stage-2`, …) and are what
 the engine uses for `WorkflowDocument.currentStage`. Rename them via
 `WorkflowDefinition` directly when you outgrow the annotation.

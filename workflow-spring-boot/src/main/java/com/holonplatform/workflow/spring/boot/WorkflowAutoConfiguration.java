@@ -362,17 +362,51 @@ public class WorkflowAutoConfiguration {
                 var s = stages[i];
                 Integer timeoutDays = s.timeoutDays() > 0 ? s.timeoutDays() : null;
                 String escalationRole = s.escalationRole().isBlank() ? null : s.escalationRole();
-                RuleDefinition rd = s.amountThreshold() > 0
-                        ? RuleDefinition.amount(Double.toString(s.amountThreshold()), s.approverRole())
-                        : RuleDefinition.any(s.approverRole());
-                built.add(new ApprovalStage("stage-" + (i + 1), List.of(rd), timeoutDays, escalationRole));
+                List<RuleDefinition> rules = s.rules().length > 0
+                        ? ruleDefinitions(s.rules())
+                        : List.of(legacyRule(s.amountThreshold(), s.approverRole()));
+                built.add(new ApprovalStage("stage-" + (i + 1), rules, timeoutDays, escalationRole));
             }
             return built;
         }
-        // Single-stage back-compat: a flat amount+role.
-        RuleDefinition rd = a.amountThreshold() > 0
-                ? RuleDefinition.amount(Double.toString(a.amountThreshold()), a.approverRole())
-                : RuleDefinition.any(a.approverRole());
-        return List.of(new ApprovalStage("default", List.of(rd)));
+        List<RuleDefinition> rules = a.rules().length > 0
+                ? ruleDefinitions(a.rules())
+                : List.of(legacyRule(a.amountThreshold(), a.approverRole()));
+        return List.of(new ApprovalStage("default", rules));
+    }
+
+    private static RuleDefinition legacyRule(double amountThreshold, String approverRole) {
+        return amountThreshold > 0
+                ? RuleDefinition.amount(Double.toString(amountThreshold), approverRole)
+                : RuleDefinition.any(approverRole);
+    }
+
+    private static List<RuleDefinition> ruleDefinitions(
+            com.holonplatform.workflow.annotation.RequiresApproval.Rule[] annotations) {
+        List<RuleDefinition> rules = new ArrayList<>(annotations.length);
+        for (var annotation : annotations) {
+            rules.add(ruleDefinition(annotation));
+        }
+        return rules;
+    }
+
+    private static RuleDefinition ruleDefinition(
+            com.holonplatform.workflow.annotation.RequiresApproval.Rule annotation) {
+        java.util.Map<String, String> params = new java.util.LinkedHashMap<>();
+        for (String parameter : annotation.params()) {
+            int separator = parameter.indexOf('=');
+            if (separator <= 0) {
+                throw new IllegalArgumentException("Workflow rule parameter must use key=value syntax: " + parameter);
+            }
+            String key = parameter.substring(0, separator).trim();
+            String value = parameter.substring(separator + 1);
+            if (key.isEmpty()) {
+                throw new IllegalArgumentException("Workflow rule parameter key must not be blank");
+            }
+            params.put(key, value);
+        }
+        Integer escalationDays = annotation.escalationDays() > 0 ? annotation.escalationDays() : null;
+        String escalationRole = annotation.escalationRole().isBlank() ? null : annotation.escalationRole();
+        return new RuleDefinition(annotation.type(), params, List.of(), escalationDays, escalationRole);
     }
 }

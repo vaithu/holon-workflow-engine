@@ -41,14 +41,14 @@
 	</developers>
 
 	<issueManagement>
-		<url>https://github.com/vaithu/holon-workflow/issues</url>
+		<url>https://github.com/vaithu/holon-workflow-engine/issues</url>
 		<system>GitHub Issues</system>
 	</issueManagement>
 
 	<scm>
-		<connection>scm:git:https://github.com/vaithu/holon-workflow.git</connection>
-		<url>https://github.com/vaithu/holon-workflow</url>
-		<developerConnection>scm:git:https://github.com/vaithu/holon-workflow.git</developerConnection>
+		<connection>scm:git:https://github.com/vaithu/holon-workflow-engine.git</connection>
+				<url>https://github.com/vaithu/holon-workflow-engine</url>
+				<developerConnection>scm:git:https://github.com/vaithu/holon-workflow-engine.git</developerConnection>
 		<tag>HEAD</tag>
 	</scm>
 
